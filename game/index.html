@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlendSmith — Forge New Words</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ MENU / HOW TO PLAY ============ -->
+  <section id="screen-menu" class="screen">
+    <div class="forge-mark">BLEND<span>SMITH</span></div>
+    <p class="tagline">Two words go in. One new word comes out. You forge it.</p>
+
+    <div class="panel howto">
+      <h2>How to play</h2>
+      <ol>
+        <li>Each round shows <b>two words</b> and a clue.</li>
+        <li><b>Blend them</b> into one real word: keep the start of the first word and the end of the second, melting them where they overlap.</li>
+        <li>Type your answer and press <b>Enter</b>. Faster answers score more.</li>
+        <li>10 rounds, 20 seconds each. Streaks multiply your points.</li>
+      </ol>
+      <div class="example">
+        <div class="ex-words"><span class="ex-word">SMOKE</span><span class="ex-plus">+</span><span class="ex-word">FOG</span><span class="ex-arrow">&rarr;</span><span class="ex-answer">SMOG</span></div>
+        <p class="ex-clue">"Fog mixed with smoke" — SMOKE + FOG melt into <b>SMOG</b>.</p>
+      </div>
+      <div class="controls">
+        <span><kbd>Enter</kbd> submit</span>
+        <span><kbd>H</kbd> hint (&minus;15 pts)</span>
+        <span><kbd>S</kbd> skip round</span>
+        <span><kbd>M</kbd> mute</span>
+      </div>
+      <p class="controls-note">H, S and M work when the answer box isn't focused — the buttons always work with the mouse.</p>
+    </div>
+
+    <button id="btn-start" class="btn big">Start forging</button>
+    <p class="foot">10 rounds &middot; 20 seconds each &middot; no two games deal the same words</p>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-item"><span class="hud-label">Round</span><span id="hud-round" class="hud-value">1 / 10</span></div>
+      <div class="hud-item"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">Streak</span><span id="hud-streak" class="hud-value">0</span></div>
+      <div class="hud-item timer"><span class="hud-label">Time</span><span id="hud-time" class="hud-value">20</span></div>
+    </header>
+    <div class="timer-bar"><div id="timer-fill"></div></div>
+
+    <div class="forge">
+      <div class="word-card"><span class="word-label">Word 1</span><span id="word-a" class="word-text">SMOKE</span></div>
+      <div class="forge-plus">+</div>
+      <div class="word-card"><span class="word-label">Word 2</span><span id="word-b" class="word-text">FOG</span></div>
+    </div>
+    <p id="clue" class="clue">"Fog mixed with smoke"</p>
+
+    <div id="answer-row" class="answer-row">
+      <input id="answer" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="TYPE THE BLEND">
+      <button id="btn-submit" class="btn">Forge it</button>
+    </div>
+    <div id="letter-hint" class="letter-hint"></div>
+    <p id="feedback" class="feedback">&nbsp;</p>
+
+    <div class="play-buttons">
+      <button id="btn-hint" class="btn ghost">Hint &minus;15 pts <span class="key">H</span></button>
+      <button id="btn-skip" class="btn ghost">Skip <span class="key">S</span></button>
+      <button id="btn-mute" class="btn ghost">Sound: on <span class="key">M</span></button>
+    </div>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section id="screen-end" class="screen hidden">
+    <div class="forge-mark small">BLEND<span>SMITH</span></div>
+    <h2 id="end-title">Round complete</h2>
+    <div id="end-rank" class="rank">Apprentice Blender</div>
+    <div class="stats">
+      <div class="stat"><span class="stat-value" id="end-score">0</span><span class="stat-label">points</span></div>
+      <div class="stat"><span class="stat-value" id="end-solved">0 / 10</span><span class="stat-label">blends forged</span></div>
+      <div class="stat"><span class="stat-value" id="end-streak">0</span><span class="stat-label">best streak</span></div>
+    </div>
+    <div id="missed" class="panel missed"></div>
+    <button id="btn-again" class="btn big">Forge again</button>
+    <p class="foot">Every game deals a fresh set of words. Come back and beat your score.</p>
+  </section>
+
+</div>
+<script src="words.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
